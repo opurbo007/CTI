@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/api/news/route": "app/api/news/route.js",
+  "/api/market/route": "app/api/market/route.js",
+  "/api/global/route": "app/api/global/route.js",
+  "/api/bias/route": "app/api/bias/route.js",
+  "/api/etf/route": "app/api/etf/route.js"
+}

@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink-950 text-slate-300;
+    font-family: 'DM Sans', sans-serif;
+  }
+  ::-webkit-scrollbar { width: 3px; height: 3px; }
+  ::-webkit-scrollbar-track { @apply bg-ink-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-wire rounded-full; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-ink-900 border border-wire rounded-lg overflow-hidden flex flex-col shadow-card;
+  }
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-wire bg-ink-800/50;
+  }
+  .panel-title {
+    @apply text-xs font-mono font-semibold tracking-widest uppercase text-slate-400;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .display { font-family: 'Syne', sans-serif; }
+
+  /* ticker */
+  .ticker-wrap { @apply overflow-hidden whitespace-nowrap; }
+  .ticker-inner { @apply inline-flex gap-8 animate-ticker; }
+
+  /* change colors */
+  .up   { @apply text-signal-buy; }
+  .down { @apply text-signal-sell; }
+  .flat { @apply text-slate-500; }
+
+  /* badges */
+  .badge-high   { @apply text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-red-500/10 text-red-400 border border-red-500/25; }
+  .badge-medium { @apply text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-amber-500/10 text-amber-400 border border-amber-500/25; }
+  .badge-low    { @apply text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-slate-500/10 text-slate-500 border border-slate-600/25; }
+
+  /* dot pulse */
+  .live-dot {
+    @apply relative inline-block w-2 h-2 rounded-full bg-signal-buy;
+    box-shadow: 0 0 0 0 rgba(16,185,129,0.6);
+    animation: livePulse 2s ease-out infinite;
+  }
+  @keyframes livePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
+    70%  { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  /* scanline overlay */
+  body::after {
+    content: '';
+    @apply fixed inset-0 pointer-events-none;
+    z-index: 9998;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.012) 3px,
+      rgba(0,0,0,0.012) 4px
+    );
+  }
+}

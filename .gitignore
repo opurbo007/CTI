@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.DS_Store
+coverage
+coverage.json
+typechain
+
+#Hardhat files
+cache
+artifacts
+    
